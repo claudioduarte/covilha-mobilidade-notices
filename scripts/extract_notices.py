@@ -266,6 +266,9 @@ def generate_pages(text: str, notice_date: str):
 
 print("DEBUG: Downloading PDF...", file=sys.stderr)
 response = requests.get(PDF_URL, headers=headers, timeout=60)
+if response.status_code == 404:
+    print(f"NOTICE: PDF not found at {PDF_URL}; skipping extraction.", file=sys.stderr)
+    sys.exit(0)
 response.raise_for_status()
 print(f"DEBUG: Response status code: {response.status_code}", file=sys.stderr)
 
